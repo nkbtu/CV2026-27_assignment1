@@ -162,7 +162,7 @@ def get_blended(images: List[np.ndarray], width: int, height: int, H: List[np.nd
     if np.issubdtype(output_dtype, np.integer):
         dtype_info = np.iinfo(output_dtype)
 
-        result = np.clip(np.rint(result), dtype_info.min, dtype_info.max)
+        result = np.clip(np.rint(result), dtype_info.min, dtype_info.max).astype(output_dtype)
     # student_code end
 
     return result
