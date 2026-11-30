@@ -43,6 +43,12 @@ def get_panorama_data(path: str) -> Tuple[List[np.ndarray], List[cv2.KeyPoint], 
 
     for img_path in image_paths:
         img_bgr = cv2.imread(img_path)
+
+        # For own panorama, needed to resize the images to a smaller size to have enough memory
+        scale = 1
+
+        img_bgr = cv2.resize(img_bgr, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+
         if img_bgr is None:
             continue
 
