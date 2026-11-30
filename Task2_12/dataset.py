@@ -1,5 +1,5 @@
 #####TUWIEN - CV: Task2 - Image Stitching
-#####*********+++++++++*******++++INSERT GROUP NO. HERE
+#####*********+++++++++*******++++ 12
 from typing import List, Tuple
 from matplotlib.pyplot import angle_spectrum
 import numpy as np
@@ -33,7 +33,33 @@ def get_panorama_data(path: str) -> Tuple[List[np.ndarray], List[cv2.KeyPoint], 
     """
     
     # student_code start
-    raise NotImplementedError("TO DO in dataset.py")
+    img_data = []
+    all_keypoints = []
+    all_descriptors = []
+
+    image_paths = sorted(glob.glob(os.path.join(path, '*')))
+    
+    sift = cv2.SIFT_create()
+
+    for img_path in image_paths:
+        img_bgr = cv2.imread(img_path)
+
+        # For own panorama, needed to resize the images to a smaller size to have enough memory
+        scale = 1
+
+        img_bgr = cv2.resize(img_bgr, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+
+        if img_bgr is None:
+            continue
+
+        img_rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
+        img_gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
+
+        kp, des = sift.detectAndCompute(img_gray, None)
+
+        img_data.append(img_rgb)
+        all_keypoints.append(kp)
+        all_descriptors.append(des)
     # student_code end
 
     return img_data, all_keypoints, all_descriptors
